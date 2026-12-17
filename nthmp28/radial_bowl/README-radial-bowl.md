@@ -57,7 +57,7 @@ results can be computed in 1/4 the time by restricting the domain to
 a quadrant $[0, 240] \times [0, 240]$ and imposing solid wall boundary
 conditions at $x=0$ and at $y=0$.
 
-#### On 480 x 480 grid
+#### On 480 x 480 grid ($\Delta x = \Delta y =$ 1 meter)
 
 The agreement is very good at early times, but by the end of 10 periods there
 is visible disagreement:
@@ -149,9 +149,11 @@ In these plots:
 - The black dashed line is again
 the exact solution to the original frictionless problem.
 - The red dashed line is the radially symmetric solution computed with
-GeoClaw using 240 points, with friction added.
+GeoClaw using 2400 points ($\Delta x = \Delta y =$ 0.1 meter),
+with friction added.
 - The solid lines are transects of the 2D solution (with friction) on
-a 480 x 480 grid, at 3 different angles to the x-axis.
+a 480 x 480 grid ($\Delta x = \Delta y =$ 10 meters),
+at 3 different angles to the x-axis.
 
 Here is a zoom of the shoreline after 1 period:
 
@@ -276,5 +278,19 @@ The code used to generate the figures and animations shown here is in
 the Github repository https://github.com/rjleveque/nthmp-benchmarks-2028,
 in the directory 
 [nthmp28/radial_bowl](https://github.com/rjleveque/nthmp-benchmarks-2028/nthmp28/radial_bowl).
+(The repo is currently private, request access if needed)
 
-The topography DEM will be posted for others to use.
+A topography DEM in standard ASCII raster format at 1 meter resolution is
+publically available at https://faculty.washington.edu/rjl/nthmp-benchmarks-2028/data/radial_bowl/bowl.asc.
+
+Alternatively, the repository
+contains the Python script `nthmp28/radial_bowl/geoclaw/maketopo.py` that
+was used to create this DEM using the exact solution that is implemented in
+`nthmp28/radial_bowl/true_solution.py`,
+which could be adapted to create a DEM at different resolutions or in
+different formats.
+
+## Still to do
+
+- Choose gauge locations and plot comparisons for different resolutions.
+- Try the breaking wave example with dispersive SGN equations.
